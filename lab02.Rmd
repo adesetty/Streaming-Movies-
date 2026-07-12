@@ -1,0 +1,113 @@
+---
+title: "Lab 2: Exploration by Visualization: The Streaming Movies Dataset"
+author: "Amish Desetty"
+date: "`r Sys.Date()`"
+documentclass: article
+geometry: margin=1in
+fontsize: 11pt
+output:
+  pdf_document:
+    highlight: tango
+    toc: false
+    df_print: kable
+    fig_caption: no
+    number_sections: no
+    dev: pdf
+---
+
+```{r setup, include = FALSE}
+# DO NOT ALTER CODE IN THIS CHUNK
+# Set knitr options
+knitr::opts_chunk$set(
+  echo = TRUE, eval = TRUE, fig.width = 5,
+  fig.asp = 0.618, out.width = "80%", dpi = 120,
+  fig.align = "center", cache = FALSE
+)
+
+# Load packages
+suppressPackageStartupMessages(library(tidyverse))
+
+# Load dataset
+streaming <- read_csv("streaming.csv")
+```
+
+* * *
+
+## Visualization by example
+
+### Exercise 1
+
+**What is the Histogram doing with the data in this column?**
+
+The histogram is grouping the IMDB ratings into bins of width 0.5. Each bar shows hwo many movies fall within a given rating range. This lets us see the distribution of IMDB score.
+
+
+### Exercise 2
+
+**What did adding fill = main_language do?**
+
+Adding fill = main_language colors each bar by language. We can now see how English vs Foreign movies contribute to each rating bin.
+
+**What language are most of the movies in the database?**
+
+Most of the movies in the database are in English. We can see that there are more bars filled with the English color than the Foreign color.
+
+
+
+### Exercise 3
+
+**Describe the shape of the English and Foreign IMDB rating distribution, and where they seem to be centered around. Upon your visual inspection, does there appear to be tangible difference in the average IMDB rating for these two distributions?**
+
+Both English and foreign language IMDB rating distributions appear to be unmodal and slightly right-skewed. English movies are centered around an IMDB rating of approximately 6-7, while foreign movies appear slightly higher on average. There appears to be a small but notieable difference, with foreign language films tending to receive higher IMDB rating overall.
+
+**Based on your experience of watching movies in recent years, is this a result that you would've expected to see?**
+
+Based on personal experience, this result is somewhat expected because foreign movies in streaming services are often more selectively included, whereas English films include a wider range of mainstream releases.
+
+
+
+### Exercise 4
+
+**How many facets are there?**
+
+There are 5 facets.
+
+**What does each faceted sub-plot represent?**
+
+Each sub-plot represents the rating distributions for specific ages.
+
+**Which facet's distribution contains the most movies?**
+
+The 18+ facet distribution contains the most movies.
+
+
+
+### Exercise 5
+
+The trend I see is that the rotten tomatoes and the IMDB have a linear relationship.
+
+
+
+### Exercise 6
+
+The plot tells me that the relationship is similar for both languages, and that English films cluster at a higher rate more than foreign films.
+
+
+
+### Exercise 7
+
+
+The faceted scatter plots show similar positive relationships across all age categories. No age group appears to show a huge different relationship between IMDB and Rotten Tomatoes ratings.
+
+
+### Exercise 8
+
+The line folllows the previously observed positive trend, confirming a linear relaionship between Rotten Tomatoes and IMDB ratings.
+
+
+
+### Exercise 9
+
+This was much better because it shows the raw data and also prevents misleading interpretations.
+
+
